@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS 방탄소년단 - Inicio</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div class="padre">
+        <header>
+            <table class="encabezado">
+                <tr>
+                    <td class="logo"><img src="img/logo.png" alt="Logo BTS"></td>
+                    <td class="titulo"><h1>BTS 방탄소년단</h1></td>
+                </tr>
+            </table>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="pag/biografia.html">Biografía</a></li>
+                <li><a href="pag/historia.html">Historia</a></li>
+                <li><a href="pag/miembros.html">Miembros</a></li>
+                <li><a href="pag/discografia.html">Discografía</a></li>
+                <li><a href="pag/galeria.html">Galería</a></li>
+                <li><a href="pag/noticias.html">Noticias</a></li>
+                <li><a href="pag/contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <div class="contenedor">
+                <h2>Bienvenido a BTS 방탄소년단</h2>
+                
+                <div class="slider-container" id="slider-1">
+                    <div class="slider-wrapper">
+                        <div class="slider-track">
+                            <div class="slider-item"><img src="img/slider1.jpg" alt="Imagen 1"></div>
+                            <div class="slider-item"><img src="img/slider2.jpg" alt="Imagen 2"></div>
+                            <div class="slider-item"><img src="img/slider3.jpeg" alt="Imagen 3"></div>
+                        </div>
+                    </div>
+                    <div class="slider-controls">
+                        <button class="slider-btn" onclick="sliderPrev(1)">← Anterior</button>
+                        <div class="slider-dots">
+                            <span class="slider-dot active" onclick="sliderGo(1, 0)"></span>
+                            <span class="slider-dot" onclick="sliderGo(1, 1)"></span>
+                            <span class="slider-dot" onclick="sliderGo(1, 2)"></span>
+                        </div>
+                        <button class="slider-btn" onclick="sliderNext(1)">Siguiente →</button>
+                    </div>
+                </div>
+                <p>
+                    BTS, también conocido como Bangtan Sonyeondan (방탄소년단) que significa "Los chicos a prueba de balas" en coreano, 
+                    es un grupo de música pop surcoreano de siete miembros formado en 2013 por Big Hit Entertainment (ahora HYBE).
+                </p>
+                <p>
+                    El grupo se ha convertido en un fenómeno global, revolucionando la industria musical con su música, coreografía 
+                    y mensajes inspiradores. Su dedicación, talento y trabajo en equipo los han posicionado como una de las bandas más 
+                    influyentes del siglo XXI.
+                </p>
+                <p>
+                Aca podras ver muchas cosas del grupo , entre ellos, su histyoria, discografia, biografia, y entre otras cosas te 
+                dejamos el contacto para que podamos aprender mas sobre el grupo.   
+                </p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Creador: LIMACHI MACUCHAPI REINA</p>
+            <p>UMSA - 2026</p>
+        </footer>
+    </div>
+    
+    <script>
+        const sliders = {};
+        
+        function initSlider(sliderId) {
+            sliders[sliderId] = { current: 0 };
+        }
+        
+        function sliderGo(sliderId, index) {
+            const slider = document.querySelector(`#slider-${sliderId}`);
+            const track = slider.querySelector('.slider-track');
+            const dots = slider.querySelectorAll('.slider-dot');
+            
+            sliders[sliderId].current = index;
+            track.style.transform = `translateX(-${index * 100}%)`;
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+        
+        function sliderNext(sliderId) {
+            const slider = document.querySelector(`#slider-${sliderId}`);
+            const items = slider.querySelectorAll('.slider-item').length;
+            const next = (sliders[sliderId].current + 1) % items;
+            sliderGo(sliderId, next);
+        }
+        
+        function sliderPrev(sliderId) {
+            const slider = document.querySelector(`#slider-${sliderId}`);
+            const items = slider.querySelectorAll('.slider-item').length;
+            const prev = (sliders[sliderId].current - 1 + items) % items;
+            sliderGo(sliderId, prev);
+        }
+        
+        // Inicializar sliders
+        initSlider(1);
+    </script>
+</body>
+</html> 
